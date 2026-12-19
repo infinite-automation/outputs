@@ -1,0 +1,31 @@
+name: Step, job, and workflow outputs
+
+on:
+  workflow_dispatch:
+  workflow_call:
+    outputs:
+      # Return the job output to the calling workflow.
+      message:
+        description: Greeting from the example workflow
+        value: ${{ jobs.greet.outputs.message }}
+
+jobs:
+  greet:
+    runs-on: ubuntu-latest
+    outputs:
+      # Expose the step output to other jobs.
+      message: ${{ steps.create.outputs.message }}
+    steps:
+      - name: Create a step output
+        id: create
+        run: echo "message=Hello from GitHub Actions!" >> "$GITHUB_OUTPUT"
+
+      - name: Read the step output
+        run: echo "${{ steps.create.outputs.message }}"
+
+  display:
+    needs: greet
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read the job output
+        run: echo "${{ needs.greet.outputs.message }}"
