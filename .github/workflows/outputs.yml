@@ -7,7 +7,7 @@ jobs:
   greet:
     runs-on: ubuntu-latest
     outputs:
-      message: ${{ steps.step_output.outputs.message }}
+      greeting: ${{ steps.step_output.outputs.message }}
     steps:
       - name: Create a step output
         id: step_output
@@ -18,4 +18,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Read the job output
-        run: echo "${{ needs.greet.outputs.message }}"
+        run: echo "${{ needs.greet.outputs.greeting }}"
