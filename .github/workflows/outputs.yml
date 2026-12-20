@@ -1,4 +1,4 @@
-name: Step output example
+name: Step output example 
 
 on:
   push:
