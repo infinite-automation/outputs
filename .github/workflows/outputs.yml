@@ -1,7 +1,11 @@
-name: Job output example 
+name: Reusable greeting workflow
 
 on:
-  push:
+  workflow_call:
+    outputs:
+      workflow_message:
+        description: Greeting returned to the calling workflow
+        value: ${{ jobs.greet.outputs.greeting }}
 
 jobs:
   greet:
@@ -12,10 +16,3 @@ jobs:
       - name: Create a step output
         id: step_output
         run: echo "message=Hello from GitHub Actions!" >> "$GITHUB_OUTPUT"
-
-  display:
-    needs: greet
-    runs-on: ubuntu-latest
-    steps:
-      - name: Read the job output
-        run: echo "${{ needs.greet.outputs.greeting }}"

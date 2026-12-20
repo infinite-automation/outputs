@@ -1,0 +1,15 @@
+name: Workflow output example
+
+on:
+  push:
+
+jobs:
+  call_workflow:
+    uses: ./.github/workflows/outputs.yml
+
+  display:
+    needs: call_workflow
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read the workflow output
+        run: echo "${{ needs.call_workflow.outputs.workflow_message }}"
