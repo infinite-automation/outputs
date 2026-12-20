@@ -2,15 +2,14 @@ name: Step output example
 
 on:
   push:
-  workflow_dispatch:
 
 jobs:
   greet:
     runs-on: ubuntu-latest
     steps:
       - name: Create a step output
-        id: create
+        id: step_output
         run: echo "message=Hello from GitHub Actions!" >> "$GITHUB_OUTPUT"
 
       - name: Read the step output
-        run: echo "${{ steps.create.outputs.message }}"
+        run: echo "${{ steps.step_output.outputs.message }}"
