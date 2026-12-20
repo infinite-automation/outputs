@@ -1,15 +1,18 @@
-name: Workflow output example 
+name: Action output example
 
 on:
   push:
 
 jobs:
-  call_workflow:
-    uses: ./.github/workflows/outputs.yml
-
   display:
-    needs: call_workflow
     runs-on: ubuntu-latest
     steps:
-      - name: Read the workflow output
-        run: echo "${{ needs.call_workflow.outputs.workflow_message }}"
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Run the greeting action
+        id: greet
+        uses: ./.github/actions/greet
+
+      - name: Read the action output
+        run: echo "${{ steps.greet.outputs.greeting }}"

@@ -1,0 +1,15 @@
+name: Greeting action
+description: Return a greeting from a shell step
+
+outputs:
+  greeting:
+    description: Message from the action
+    value: ${{ steps.create.outputs.message }}
+
+runs:
+  using: composite
+  steps:
+    - name: Create a greeting
+      id: create
+      shell: bash
+      run: echo "message=Hello from GitHub Actions!" >> "$GITHUB_OUTPUT"
