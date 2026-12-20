@@ -1,4 +1,4 @@
-name: Step output example 
+name: Job output example
 
 on:
   push:
@@ -6,10 +6,16 @@ on:
 jobs:
   greet:
     runs-on: ubuntu-latest
+    outputs:
+      message: ${{ steps.step_output.outputs.message }}
     steps:
       - name: Create a step output
         id: step_output
         run: echo "message=Hello from GitHub Actions!" >> "$GITHUB_OUTPUT"
 
-      - name: Read the step output
-        run: echo "${{ steps.step_output.outputs.message }}"
+  display:
+    needs: greet
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read the job output
+        run: echo "${{ needs.greet.outputs.message }}"
