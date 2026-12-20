@@ -1,0 +1,27 @@
+name: Artifact attestation example
+
+on:
+  push:
+
+permissions:
+  contents: read
+  id-token: write
+  attestations: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create a text file
+        run: echo "Hello from GitHub Actions!" > hello.txt
+
+      - name: Generate an attestation for the file
+        uses: actions/attest@v4
+        with:
+          subject-path: hello.txt
+
+      - name: Upload the file for download
+        uses: actions/upload-artifact@v4
+        with:
+          name: greeting
+          path: hello.txt
